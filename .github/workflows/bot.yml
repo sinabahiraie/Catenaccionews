@@ -32,6 +32,7 @@ jobs:
           # اختیاری: در Settings > Variables می‌توانید این‌ها را تعریف کنید
           FAVORITES: ${{ vars.FAVORITES }}
           CHANNEL_SIGNATURE: ${{ vars.CHANNEL_SIGNATURE }}
+          MYMEMORY_EMAIL: ${{ vars.MYMEMORY_EMAIL }}
         run: python bot.py
 
       - name: Save state

@@ -216,6 +216,9 @@ def run_once():
     candidates = sorted(
         (i for i in new_items if i["score"] >= MIN_SCORE), key=lambda i: i["score"], reverse=True
     )
+    log.info("%d خبر تازه؛ %d خبر امتیاز %d یا بیشتر گرفتند.", len(new_items), len(candidates), MIN_SCORE)
+    for it in sorted(new_items, key=lambda i: i["score"], reverse=True)[:8]:
+        log.info("  امتیاز %d | %s | %s", it["score"], it["source"], it["title"][:90])
 
     # حذف خبرهای تکراری (یک ماجرا از چند منبع)
     chosen = []
@@ -224,6 +227,7 @@ def run_once():
             chosen.append(it)
     chosen = chosen[:MAX_POSTS_PER_RUN]
 
+    log.info("%d خبر برای ارسال انتخاب شد.", len(chosen))
     retry = set()
     for it in chosen:
         title_fa = translate(it["title"])

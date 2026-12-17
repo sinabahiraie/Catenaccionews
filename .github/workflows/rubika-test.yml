@@ -1,0 +1,21 @@
+name: Rubika connection test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try Rubika API endpoints (getMe)
+        env:
+          RUBIKA_BOT_TOKEN: ${{ secrets.RUBIKA_BOT_TOKEN }}
+        run: |
+          for base in "https://botapi.rubika.ir/v3" "https://messengerg2b1.iranlms.ir/v3"; do
+            echo "== $base =="
+            curl -s -m 20 -o /tmp/out.txt -w "HTTP %{http_code}\n" \
+              -X POST "$base/$RUBIKA_BOT_TOKEN/getMe" \
+              -H "Content-Type: application/json" -d '{}' \
+              || echo "connection failed (curl exit code $?)"
+            head -c 600 /tmp/out.txt 2>/dev/null; echo
+          done
